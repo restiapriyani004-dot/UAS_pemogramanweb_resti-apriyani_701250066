@@ -9,7 +9,9 @@ $database = new Database();
 $koneksi = $database->connect();
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-
+if ($id <= 0) {
+    die("ID film tidak valid.");
+}
 $stmt = $koneksi->prepare("SELECT * FROM film WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
