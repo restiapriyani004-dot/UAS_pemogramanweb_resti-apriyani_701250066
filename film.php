@@ -14,8 +14,9 @@ if (isset($_POST['tambah'])) {
     $harga = (int) $_POST['harga'];
     $jadwal = $_POST['jadwal'];
 
-    if ($judul == "" || $genre == "") {
-        $pesan = "Judul dan genre wajib diisi!";
+if ($judul == "" || $genre == "" || $jadwal == "") {
+    $pesan = "Judul, genre, dan jadwal wajib diisi!";
+}
     } elseif ($durasi <= 0 || $harga <= 0) {
         $pesan = "Durasi dan harga harus lebih dari 0!";
     } else {
@@ -225,9 +226,6 @@ $dataFilm = $film->tampilkanFilm();
         class="btn btn-danger btn-sm">
     Hapus
 </button>
-                               
-   
-
                     <?php endforeach; ?>
 
                 </tbody>
